@@ -14,11 +14,8 @@
  */
 
 use Flarum\Extend;
-use Flarum\Extension\Event\Disabled;
-use Flarum\Extension\Event\Enabled;
 use Gradba\S3Avatars\Console\MigrateAvatarsCommand;
 use Gradba\S3Avatars\Driver\S3AvatarDriver;
-use Gradba\S3Avatars\Listener\ToggleDiskDriver;
 
 return [
     (new Extend\Frontend('admin'))
@@ -28,11 +25,7 @@ return [
 
     // A *named* driver — never overrides the built-in `local` driver.
     (new Extend\Filesystem())
-        ->driver(ToggleDiskDriver::DRIVER, S3AvatarDriver::class),
-
-    (new Extend\Event())
-        ->listen(Enabled::class, [ToggleDiskDriver::class, 'whenEnabled'])
-        ->listen(Disabled::class, [ToggleDiskDriver::class, 'whenDisabled']),
+        ->driver(S3AvatarDriver::NAME, S3AvatarDriver::class),
 
     (new Extend\Console())
         ->command(MigrateAvatarsCommand::class),

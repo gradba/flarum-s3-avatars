@@ -28,6 +28,9 @@ use Psr\Log\LoggerInterface;
  */
 class S3AvatarDriver implements DriverInterface
 {
+    /** Driver name referenced by the `disk_driver.flarum-avatars` setting. */
+    public const NAME = 'gradba-s3-avatars';
+
     protected FilesystemManager $manager;
 
     public function __construct(
